@@ -5,12 +5,14 @@ on:
     # Times are UTC. During Pacific Standard Time these run at
     # 7:17 am, 11:17 am, 3:17 pm and 7:17 pm (one hour later in summer).
     - cron: "17 3,15,19,23 * * *"
-    # Extra hourly runs at minute 47 during re:Invent week (Nov 29 - Dec 5
-    # Pacific). They gather items for the daily top list and send it close to
-    # its time, but never send regular alerts. Move these dates along with
-    # "daily_top" in feeds.json.
-    - cron: "47 * 29,30 11 *"
-    - cron: "47 * 1-6 12 *"
+    # Extra runs every 20 minutes during re:Invent week (Nov 29 - Dec 5
+    # Pacific). Feeds only list their latest items, so these gather new items
+    # for the daily top list before busy keynote hours push them out, and send
+    # the list close to its time. They never send regular alerts. Move these
+    # dates along with "daily_top" in feeds.json, and keep the "7,27,47"
+    # minutes: that is how the step below tells these runs apart.
+    - cron: "7,27,47 * 29,30 11 *"
+    - cron: "7,27,47 * 1-6 12 *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -43,7 +45,7 @@ jobs:
           NTFY_SERVER: ${{ vars.NTFY_SERVER }}
           DRY_RUN: ${{ inputs.dry_run }}
           PREVIEW_TOP: ${{ inputs.preview_top }}
-          EXTRA_RUN: ${{ github.event_name == 'schedule' && startsWith(github.event.schedule, '47 ') }}
+          EXTRA_RUN: ${{ github.event_name == 'schedule' && startsWith(github.event.schedule, '7,27,47 ') }}
         run: |
           args=()
           if [ "$PREVIEW_TOP" = "true" ]; then args+=(--preview-top 7); fi

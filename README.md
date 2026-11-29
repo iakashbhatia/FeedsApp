@@ -63,17 +63,21 @@ Each new item gets points from its title:
 | --- | --- |
 | From a feed with `top_weight` (the AWS News Blog, which covers the headline launches) | +30 |
 | A new launch ("Introducing", "Announcing", "New ...", "launches") | +12 |
-| Generally available / preview / pricing news | +6 / +4 / +5 |
+| ...of something with a name ("announces API Portal", "Introducing Amazon Nova") | +4 more |
+| Generally available | +10 |
+| Preview / pricing news (including "at no additional cost") | +4 / +5 |
 | Title mentions the list's label, such as a re:Invent recap | +15 |
 | A `focus` term in the title (in the summary only: +2) | +6 |
+| A minor change (console, dashboard, metrics, instance sizes, "ability to") | −6 |
 | A Region expansion | −25 |
 | A roundup post | −20 |
 
 Ties go to the newer item. When the same launch shows up in both feeds (one
 links to the other, or the titles match), it is picked once, and no more than 3
 of the 10 can be about the same product. The `focus` list in `feeds.json` leans
-the list toward AI and ML topics (Bedrock, Nova, agents, SageMaker, Trainium...);
-edit it to change that.
+the list toward AI and ML topics (Bedrock, Nova, AI agents, SageMaker,
+Trainium...); edit it to change that. The preview lists every item it considered
+with its points, which helps when tuning.
 
 ### Change the dates or settings
 
@@ -90,12 +94,13 @@ Edit `daily_top` in `feeds.json`:
 | `focus` | Words or phrases that earn extra points |
 | `enabled` | Set to `false` to turn the list off without deleting it |
 
-The workflow also has two extra hourly schedules (the `cron` lines starting
-with `47`) for those dates. They gather items more often, since the feeds only
-show their latest items and re:Invent days are busy, and they let the list go
-out close to 6 pm even when GitHub skips or delays a scheduled run. They never
-send regular alerts. Next year, update both the dates in `feeds.json` and those
-two lines.
+The workflow also has two extra schedules for those dates (the `cron` lines
+starting with `7,27,47`), which run every 20 minutes. The AWS feeds only list
+their latest items (20 for the News Blog, 100 for What's New), so on busy
+keynote days frequent checks catch posts before they scroll out of the feed.
+They also let the list go out close to 6 pm even when GitHub skips or delays a
+scheduled run. They never send regular alerts. Next year, update both the dates
+in `feeds.json` and those two lines.
 
 ## Change what it watches
 
@@ -107,7 +112,6 @@ Edit `feeds.json`. Each feed takes:
 | `name` | Label shown in notifications |
 | `site` | Page to open when a summary notification is tapped |
 | `max_individual` | Most new items to send one by one in a single check. More than this arrive as one summary. `0` means always summarise. Default 10 |
-| `max_pages` | Feeds only list their latest items. When every item listed is new, read up to this many pages (WordPress `?paged=2` style, as the AWS blogs use) so a busy day isn't missed. Default 1 |
 | `top_weight` | Extra points for this feed's items in the daily top list. Default 0 |
 
 A feed you add starts with its own "Now watching" confirmation on the next run.

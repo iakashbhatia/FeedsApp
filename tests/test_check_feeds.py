@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import check_feeds as c  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
-BLOG = c.Feed(name="AWS News Blog", url="https://blog.example/feed/", site="https://blog.example/", max_pages=3, top_weight=30)
+BLOG = c.Feed(name="AWS News Blog", url="https://blog.example/feed/", site="https://blog.example/", top_weight=30)
 NEWS = c.Feed(name="AWS What's New", url="https://news.example/feed/", site="https://news.example/", max_individual=5)
 
 
@@ -147,7 +147,6 @@ class ConfigTests(unittest.TestCase):
 
     def test_daily_top_is_read_with_defaults(self):
         feeds, top = c.load_config(self.write(self.config(label="re:Invent", focus=[" Bedrock "])))
-        self.assertEqual(feeds[0].max_pages, 1)
         self.assertEqual(feeds[0].top_weight, 0)
         self.assertEqual((top.start, top.end), (date(2026, 11, 29), date(2026, 12, 5)))
         self.assertEqual((top.send_at, top.count, top.pause_regular_alerts), (dtime(18, 0), 10, True))
@@ -178,7 +177,7 @@ class ConfigTests(unittest.TestCase):
             c.load_config(self.write({"feeds": [{"url": "https://a.example/feed"}], "daily_top": {"start": "2026-11-29"}}))
 
     def test_bad_feed_settings_are_explained(self):
-        for change in ({"max_pages": 0}, {"max_pages": 11}, {"top_weight": True}, {"top_weight": "30"}):
+        for change in ({"top_weight": True}, {"top_weight": "30"}, {"top_weight": 101}):
             with self.subTest(change=change):
                 with self.assertRaises(c.ConfigError):
                     c.load_config(self.write({"feeds": [dict({"url": "https://a.example/feed"}, **change)]}))
@@ -264,43 +263,18 @@ class GatheringTests(WebTestCase):
         self.assertEqual(state["daily_top"]["pool"], [])
 
 
-class PagingTests(WebTestCase):
-    def test_more_pages_are_read_until_a_known_item(self):
-        page1 = rss([post(str(n)) for n in range(30, 20, -1)])
-        page2 = rss([post(str(n)) for n in range(20, 10, -1)])
-        web = self.use_web({BLOG.url: page1, c.page_url(BLOG.url, 2): page2})
-        state = state_with(BLOG, ["15", "14", "13", "12", "11"])
-        result = c.check_feed(BLOG, state, FakeNotifier(), c.plan_run(daily(), state, pt("2026-12-01T10:00")))
-        self.assertEqual(result.outcome, "15 new, held for the re:Invent top list")
-        self.assertEqual(web.requested, [BLOG.url, "https://blog.example/feed/?paged=2"])
-        self.assertEqual(len(state["daily_top"]["pool"]), 15)
-
-    def test_paging_stops_when_the_site_ignores_it_and_says_so(self):
-        page = rss([post("3"), post("2")])
-        web = self.use_web({BLOG.url: page, c.page_url(BLOG.url, 2): page})
+class OverflowTests(WebTestCase):
+    def test_a_feed_listing_only_new_items_says_some_may_be_missed(self):
+        self.use_web({BLOG.url: rss([post("3"), post("2")])})
         state = state_with(BLOG, ["1"])
         result = c.check_feed(BLOG, state, FakeNotifier(), c.plan_run(daily(), state, pt("2026-12-01T10:00")))
-        self.assertEqual(len(web.requested), 2)
-        self.assertIn("some may have been missed", result.outcome)
+        self.assertEqual(result.outcome, "2 new, held for the re:Invent top list; the feed listed only new items, so some may have been missed")
 
-    def test_paging_stops_at_a_missing_page(self):
-        web = self.use_web({BLOG.url: rss([post("3"), post("2")])})
-        state = state_with(BLOG, ["1"])
-        result = c.check_feed(BLOG, state, FakeNotifier(), c.plan_run(daily(), state, pt("2026-12-01T10:00")))
-        self.assertEqual(len(web.requested), 2)
-        self.assertEqual(result.error, "")
-        self.assertIn("some may have been missed", result.outcome)
-
-    def test_no_paging_when_a_known_item_is_on_page_one_or_on_a_first_run(self):
-        web = self.use_web({BLOG.url: rss([post("3"), post("2"), post("1")])})
-        state = state_with(BLOG, ["1"])
-        c.check_feed(BLOG, state, FakeNotifier())
-        c.check_feed(BLOG, {"version": 1, "feeds": {}}, FakeNotifier())
-        self.assertEqual(web.requested, [BLOG.url, BLOG.url])
-
-    def test_page_url(self):
-        self.assertEqual(c.page_url("https://a.example/feed/", 2), "https://a.example/feed/?paged=2")
-        self.assertEqual(c.page_url("https://a.example/feed/?x=1", 3), "https://a.example/feed/?x=1&paged=3")
+    def test_no_warning_when_a_known_item_is_listed_or_on_a_first_run(self):
+        self.use_web({BLOG.url: rss([post("3"), post("2"), post("1")])})
+        self.assertEqual(c.check_feed(BLOG, state_with(BLOG, ["1"]), FakeNotifier()).outcome, "2 new, sent individually")
+        first = c.check_feed(BLOG, {"version": 1, "feeds": {}}, FakeNotifier())
+        self.assertNotIn("missed", first.outcome)
 
 
 class ParsingTests(unittest.TestCase):
@@ -342,12 +316,24 @@ class RankingTests(unittest.TestCase):
     def test_scores_and_reasons(self):
         top = daily()
         points, reasons = c.score_entry(entry("1", "Introducing Amazon Bedrock thing, now generally available", feed=BLOG), top, 30)
-        self.assertEqual(points, 30 + 12 + 6 + 6)
-        self.assertEqual(reasons, ["AWS News Blog +30", "new launch +12", "generally available +6", "focus +6"])
+        self.assertEqual(points, 30 + 12 + 4 + 10 + 6)
+        self.assertEqual(
+            reasons, ["AWS News Blog +30", "new launch +12", "named launch +4", "generally available +10", "focus +6"]
+        )
         self.assertEqual(c.score_entry(entry("2", "Top announcements of AWS re:Invent 2026"), top, 0)[0], 15)
         self.assertEqual(c.score_entry(entry("3", "AWS Weekly Roundup: lots of things"), top, 0)[0], -20)
         self.assertEqual(c.score_entry(entry("4", "Lower prices for Amazon S3 Glacier"), top, 0)[0], 5)
         self.assertEqual(c.score_entry(entry("5", "Plain update", summary="Works with agents now"), top, 0)[0], 2)
+        self.assertEqual(c.score_entry(entry("6", "Amazon CloudWatch adds tracing at no additional cost"), top, 0)[0], 5)
+
+    def test_named_launches_beat_tweaks(self):
+        top = daily(focus=())
+        self.assertEqual(c.score_entry(entry("1", "Amazon API Gateway announces API Portal"), top, 0)[1], ["new launch +12", "named launch +4"])
+        self.assertEqual(c.score_entry(entry("2", "Amazon Neptune introduces the Graph Sessions feature"), top, 0)[0], 16)
+        self.assertEqual(c.score_entry(entry("3", "AWS WAF announces automated discovery of endpoints"), top, 0)[0], 12)
+        minor = c.score_entry(entry("4", "Amazon Connect launches the ability to log agents out from the dashboard"), top, 0)
+        self.assertEqual(minor, (6, ["new launch +12", "minor change -6"]))
+        self.assertEqual(c.score_entry(entry("5", "Announcing metal size for Amazon EC2 G7 instances"), top, 0)[0], 6)
 
     def test_cross_region_features_are_not_region_expansions(self):
         top = daily(focus=())
@@ -379,8 +365,8 @@ class RankingTests(unittest.TestCase):
         self.assertEqual(self.titles(pool, count=2), ["Amazon Bedrock adds feature 0", "Amazon Bedrock adds feature 1"])
 
     def test_newer_items_win_ties(self):
-        pool = [entry("old", "Old one", when="2026-11-30T08:00:00+00:00"), entry("new", "New-ish one", when="2026-11-30T09:00:00+00:00")]
-        self.assertEqual(self.titles(pool, focus=()), ["New-ish one", "Old one"])
+        pool = [entry("old", "Old one", when="2026-11-30T08:00:00+00:00"), entry("new", "Later one", when="2026-11-30T09:00:00+00:00")]
+        self.assertEqual(self.titles(pool, focus=()), ["Later one", "Old one"])
 
     def test_product_key(self):
         self.assertEqual(c.product_key("Introducing Amazon Nova 3"), "amazon nova")
@@ -552,7 +538,7 @@ class EndToEndTests(unittest.TestCase):
             json.dumps(
                 {
                     "feeds": [
-                        {"name": "Blog", "url": self.server.url + "/blog", "max_pages": 2, "top_weight": 30},
+                        {"name": "Blog", "url": self.server.url + "/blog", "top_weight": 30},
                         {"name": "News", "url": self.server.url + "/news"},
                     ],
                     "daily_top": {
@@ -654,12 +640,11 @@ class EndToEndTests(unittest.TestCase):
         code, output = self.run_at("2026-11-28T10:00", "--preview-top", "7")
         self.assertEqual(code, 0)
         self.assertIn("Blog: read 2 items, 1 from the last 7 days", output)
-        self.assertIn("#1 [+48] Introducing Amazon Bedrock Widgets  (Blog; Blog +30, new launch +12, focus +6)", output)
+        self.assertIn("#1 [+52] Introducing Amazon Bedrock Widgets  (Blog; Blog +30, new launch +12, named launch +4, focus +6)", output)
         self.assertIn("#2 [-25] AWS Thing now available in Europe (Spain)", output)
         self.assertIn("re:Invent top 2 from the last 7 days", self.summary.read_text(encoding="utf-8"))
         self.assertFalse(self.state.exists())
         self.assertEqual(self.server.published, [])
-        self.assertIn("/blog?paged=2", self.server.requests, "preview reads further pages")
 
     def test_preview_needs_a_daily_top_section(self):
         self.config.write_text(json.dumps({"feeds": [{"url": self.server.url + "/blog"}]}), encoding="utf-8")

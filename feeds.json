@@ -5,7 +5,6 @@
       "url": "https://aws.amazon.com/blogs/aws/feed/",
       "site": "https://aws.amazon.com/blogs/aws/",
       "max_individual": 10,
-      "max_pages": 5,
       "top_weight": 30
     },
     {
@@ -28,7 +27,7 @@
       "AgentCore",
       "Nova",
       "SageMaker",
-      "agent",
+      "AI agent",
       "agentic",
       "generative AI",
       "foundation model",

@@ -44,7 +44,6 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 USER_AGENT = "Mozilla/5.0 (compatible; feed-notifier/1.0)"
 DEFAULT_SERVER = "https://ntfy.sh"
 DEFAULT_MAX_INDIVIDUAL = 10
-MAX_PAGES = 10  # most pages read from one feed in one check
 MAX_SEEN = 2000  # item ids remembered per feed
 MAX_TITLE_BYTES = 250
 MAX_SUMMARY_BYTES = 400
@@ -87,7 +86,6 @@ class Feed:
     url: str
     site: str = ""
     max_individual: int = DEFAULT_MAX_INDIVIDUAL
-    max_pages: int = 1
     top_weight: int = 0
 
 
@@ -170,7 +168,6 @@ def load_config(path: Path) -> tuple[list[Feed], Optional[DailyTop]]:
         if isinstance(max_individual, bool) or not isinstance(max_individual, int) or max_individual < 0:
             raise ConfigError(f'{where} "max_individual" must be a whole number, 0 or more')
 
-        max_pages = _whole_number(entry.get("max_pages", 1), f'{where} "max_pages"', 1, MAX_PAGES)
         top_weight = _whole_number(entry.get("top_weight", 0), f'{where} "top_weight"', -100, 100)
 
         name = str(entry.get("name", "")).strip() or urllib.parse.urlparse(url).netloc
@@ -180,7 +177,6 @@ def load_config(path: Path) -> tuple[list[Feed], Optional[DailyTop]]:
                 url=url,
                 site=site,
                 max_individual=max_individual,
-                max_pages=max_pages,
                 top_weight=top_weight,
             )
         )
@@ -471,38 +467,6 @@ def oldest_first(items: list[Item]) -> list[Item]:
     return ordered
 
 
-def page_url(url: str, number: int) -> str:
-    """Page `number` of a feed, WordPress style (?paged=N), as the AWS blogs use."""
-    return url + ("&" if urllib.parse.urlparse(url).query else "?") + f"paged={number}"
-
-
-def fetch_items(feed: Feed, known: set[str], *, follow_pages: bool) -> tuple[list[Item], bool]:
-    """Fetch a feed's items, newest first, and say whether some new ones may be out of reach.
-
-    A feed only lists its latest items. When every item on the first page is
-    new, more pages are read (up to feed.max_pages) until one shows an item
-    already known. The second value is True if even the last page read held
-    only new items.
-    """
-    items = parse_feed(fetch_feed(feed.url))
-    if not follow_pages or not items or any(item.id in known for item in items):
-        return items, False
-    ids = {item.id for item in items}
-    for number in range(2, feed.max_pages + 1):
-        try:
-            page = parse_feed(fetch_feed(page_url(feed.url, number)))
-        except (RequestFailed, FeedError):
-            break  # no such page, or the site does not page its feed
-        fresh = [item for item in page if item.id not in ids]
-        if not fresh:
-            break  # the site ignored the page number
-        items.extend(fresh)
-        ids.update(item.id for item in fresh)
-        if any(item.id in known for item in fresh):
-            return items, False
-    return items, True
-
-
 # --------------------------------------------------------------------------
 # Notifications
 # --------------------------------------------------------------------------
@@ -658,6 +622,12 @@ class TopCollector:
 
 _LEAD_NEW_RE = re.compile(r"^\W*(?:introducing|announcing|new)\b", re.I)
 _LAUNCH_RE = re.compile(r"\b(?:introduc(?:es|ing)|announc(?:es|ing)|launch(?:es|ing)?|unveil(?:s|ing)?)\b", re.I)
+# A launch verb followed by a capitalised name ("announces API Portal", "Introducing Amazon Nova"):
+# usually a new product or capability rather than a tweak to one.
+_NAMED_LAUNCH_RE = re.compile(
+    r"(?i:\b(?:introduc(?:es|ing)|announc(?:es|ing)|launch(?:es|ing)?|unveil(?:s|ing)?))\s+(?:(?i:the|a|an|new)\s+)?[A-Z]"
+)
+_MINOR_RE = re.compile(r"\b(?:console|dashboards?|ability to|configurable|metrics|sizes?)\b", re.I)
 _GA_RE = re.compile(r"\bgeneral(?:ly)? availab", re.I)
 _PREVIEW_RE = re.compile(r"\bpreview\b", re.I)
 _REGION_RE = re.compile(
@@ -669,7 +639,9 @@ _REGION_RE = re.compile(
 )
 _ROUNDUP_RE = re.compile(r"\bround-?up\b", re.I)
 _PRICE_RE = re.compile(
-    r"\b(?:price reductions?|lower prices?|reduc(?:es|ed|ing) prices?|price cuts?|savings plans?)\b", re.I
+    r"\b(?:price reductions?|lower prices?|reduc(?:es|ed|ing) prices?|price cuts?|savings plans?"
+    r"|(?:at )?no (?:additional |extra )?cost|free tier)\b",
+    re.I,
 )
 _LEAD_WORDS_RE = re.compile(
     r"^(?:\W*(?:introducing|announcing|new|now available|preview|general availability)\b\W*)+", re.I
@@ -699,8 +671,10 @@ def score_entry(entry: dict, config: DailyTop, weight: int) -> tuple[int, list[s
         add(-25, "Region expansion")
     if _LEAD_NEW_RE.search(title) or _LAUNCH_RE.search(title):
         add(12, "new launch")
+    if _NAMED_LAUNCH_RE.search(title):
+        add(4, "named launch")
     if _GA_RE.search(title):
-        add(6, "generally available")
+        add(10, "generally available")
     if _PREVIEW_RE.search(title):
         add(4, "preview")
     if _PRICE_RE.search(title):
@@ -709,6 +683,8 @@ def score_entry(entry: dict, config: DailyTop, weight: int) -> tuple[int, list[s
         add(15, config.label)
     if _ROUNDUP_RE.search(title):
         add(-20, "roundup")
+    if _MINOR_RE.search(title):
+        add(-6, "minor change")
     patterns = _focus_patterns(config.focus)
     if any(pattern.search(title) for pattern in patterns):
         add(6, "focus")
@@ -748,11 +724,13 @@ def rank_top(pool: list[dict], config: DailyTop, weights: dict) -> list[dict]:
     """Pick up to config.count items, most important first.
 
     Each item gets points (see score_entry): its feed's top_weight (the AWS
-    News Blog covers the headline launches), +12 for a new launch, +6 for
-    general availability, +4 for a preview, +5 for pricing news, +15 when the
-    title names the list itself (such as a re:Invent recap), +6 for a focus
-    term in the title (+2 in the summary only), -25 for a Region expansion and
-    -20 for a roundup post. Ties go to the newer item. The same story from two
+    News Blog covers the headline launches), +12 for a new launch and +4 more
+    when a capitalised name follows the launch verb, +10 for general
+    availability, +4 for a preview, +5 for pricing news, +15 when the title
+    names the list itself (such as a re:Invent recap), +6 for a focus term in
+    the title (+2 in the summary only), -6 for a minor change (console,
+    dashboard, metrics, sizes...), -25 for a Region expansion and -20 for a
+    roundup post. Ties go to the newer item. The same story from two
     feeds is picked once (one links to the other, or the titles match), and at
     most MAX_PER_PRODUCT picks are about one product.
     """
@@ -887,7 +865,7 @@ def preview_top(feeds: list[Feed], config: DailyTop, days: int, now: datetime) -
     problems = 0
     for feed in feeds:
         try:
-            items, _ = fetch_items(feed, set(), follow_pages=True)
+            items = parse_feed(fetch_feed(feed.url))
         except (RequestFailed, FeedError) as exc:
             print(f"{feed.name}: {exc}", file=sys.stderr)
             problems += 1
@@ -905,6 +883,15 @@ def preview_top(feeds: list[Feed], config: DailyTop, days: int, now: datetime) -
         title = pick["title"].translate(str.maketrans("|[]", "/()"))
         cell = f"[{title}]({pick['link']})" if pick.get("link") else title
         rows.append(f"| {rank} | {pick['score']:+d} | {cell} | {pick['feed_name']} | {why} |")
+
+    picked = {_pool_key(pick) for pick in picks}
+    others = [entry for entry in pool if _pool_key(entry) not in picked]
+    if others:
+        print("\nAlso considered:")
+        weights = {feed.url: feed.top_weight for feed in feeds}
+        scored = [(score_entry(e, config, weights.get(e["feed"], 0))[0], e["title"]) for e in others]
+        for points, title in sorted(scored, key=lambda row: -row[0]):
+            print(f"  [{points:+d}] {title}")
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
@@ -962,16 +949,16 @@ def check_feed(feed: Feed, state: dict, notifier, run: Optional[Run] = None) -> 
     first_run = feed.url not in state["feeds"]
     seen: list[str] = [] if first_run else list(state["feeds"][feed.url].get("seen", []))
     seen_ids = set(seen)
-    known = set(seen_ids)
-    if run.collector and (run.pause or run.extra):
-        known |= run.collector.known(feed)  # these runs only need to reach items not gathered yet
-
     try:
-        items, overflowed = fetch_items(feed, known, follow_pages=not first_run)
+        items = parse_feed(fetch_feed(feed.url))
     except (RequestFailed, FeedError) as exc:
         return Result(feed.name, "failed", str(exc))
     if not items:
         return Result(feed.name, "feed is empty, nothing to do")
+
+    # A feed lists only its latest items. If none of them is known, more may have come and gone.
+    known = set(seen_ids) | (run.collector.known(feed) if run.collector else set())
+    overflowed = not first_run and not any(item.id in known for item in items)
 
     current_ids = {item.id for item in items}
     new_items = oldest_first([item for item in items if item.id not in seen_ids])
