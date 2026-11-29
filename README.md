@@ -64,10 +64,10 @@ Each new item gets points from its title:
 | From a feed with `top_weight` (the AWS News Blog, which covers the headline launches) | +30 |
 | A new launch ("Introducing", "Announcing", "New ...", "launches") | +12 |
 | ...of something with a name ("announces API Portal", "Introducing Amazon Nova") | +4 more |
-| Generally available | +10 |
-| Preview / pricing news (including "at no additional cost") | +4 / +5 |
+| Generally available | +14 |
+| Preview / pricing news (including "at no additional cost") | +6 / +5 |
 | Title mentions the list's label, such as a re:Invent recap | +15 |
-| A `focus` term in the title (in the summary only: +2) | +6 |
+| A `focus` term in the title (in the summary only: +1) | +6 |
 | A minor change (console, dashboard, metrics, instance sizes, "ability to") | −6 |
 | A Region expansion | −25 |
 | A roundup post | −20 |
@@ -91,7 +91,7 @@ Edit `daily_top` in `feeds.json`:
 | `timezone` | Time zone for those dates and times, like `America/Los_Angeles` |
 | `count` | How many items each list has, 1 to 20 (default 10) |
 | `pause_regular_alerts` | Hold the usual one-by-one alerts during those days (default `true`) |
-| `focus` | Words or phrases that earn extra points |
+| `focus` | Words or phrases that earn extra points. A term starting with a capital letter must match exactly, so `Agent` matches "AWS DevOps Agent" but not Amazon Connect's "agents"; a term starting lowercase matches any case |
 | `enabled` | Set to `false` to turn the list off without deleting it |
 
 The workflow also has two extra schedules for those dates (the `cron` lines

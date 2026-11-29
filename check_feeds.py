@@ -639,7 +639,7 @@ _REGION_RE = re.compile(
 )
 _ROUNDUP_RE = re.compile(r"\bround-?up\b", re.I)
 _PRICE_RE = re.compile(
-    r"\b(?:price reductions?|lower prices?|reduc(?:es|ed|ing) prices?|price cuts?|savings plans?"
+    r"\b(?:pricing|price reductions?|lower prices?|reduc(?:es|ed|ing) prices?|price cuts?|savings plans?"
     r"|(?:at )?no (?:additional |extra )?cost|free tier)\b",
     re.I,
 )
@@ -651,7 +651,14 @@ _WORD_RE = re.compile(r"[a-z0-9][a-z0-9.+]*", re.I)
 
 @functools.lru_cache(maxsize=8)
 def _focus_patterns(focus: tuple) -> tuple:
-    return tuple(re.compile(r"(?<![\w-])" + re.escape(term) + r"s?(?![\w-])", re.I) for term in focus)
+    """A term starting with a capital must match exactly ("Agent" is not "agents"); others match any case."""
+    return tuple(
+        re.compile(
+            r"(?<![\w-])" + re.escape(term) + r"s?(?![A-Za-z_])",  # digits may follow: Trainium3
+            0 if term[:1].isupper() else re.I,
+        )
+        for term in focus
+    )
 
 
 def score_entry(entry: dict, config: DailyTop, weight: int) -> tuple[int, list[str]]:
@@ -674,9 +681,9 @@ def score_entry(entry: dict, config: DailyTop, weight: int) -> tuple[int, list[s
     if _NAMED_LAUNCH_RE.search(title):
         add(4, "named launch")
     if _GA_RE.search(title):
-        add(10, "generally available")
+        add(14, "generally available")
     if _PREVIEW_RE.search(title):
-        add(4, "preview")
+        add(6, "preview")
     if _PRICE_RE.search(title):
         add(5, "pricing")
     if config.label and config.label.lower() in title.lower():
@@ -689,7 +696,7 @@ def score_entry(entry: dict, config: DailyTop, weight: int) -> tuple[int, list[s
     if any(pattern.search(title) for pattern in patterns):
         add(6, "focus")
     elif any(pattern.search(summary) for pattern in patterns):
-        add(2, "focus in summary")
+        add(1, "focus in summary")
     return total, reasons
 
 
@@ -725,10 +732,10 @@ def rank_top(pool: list[dict], config: DailyTop, weights: dict) -> list[dict]:
 
     Each item gets points (see score_entry): its feed's top_weight (the AWS
     News Blog covers the headline launches), +12 for a new launch and +4 more
-    when a capitalised name follows the launch verb, +10 for general
-    availability, +4 for a preview, +5 for pricing news, +15 when the title
+    when a capitalised name follows the launch verb, +14 for general
+    availability, +6 for a preview, +5 for pricing news, +15 when the title
     names the list itself (such as a re:Invent recap), +6 for a focus term in
-    the title (+2 in the summary only), -6 for a minor change (console,
+    the title (+1 in the summary only), -6 for a minor change (console,
     dashboard, metrics, sizes...), -25 for a Region expansion and -20 for a
     roundup post. Ties go to the newer item. The same story from two
     feeds is picked once (one links to the other, or the titles match), and at

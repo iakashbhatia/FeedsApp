@@ -316,15 +316,28 @@ class RankingTests(unittest.TestCase):
     def test_scores_and_reasons(self):
         top = daily()
         points, reasons = c.score_entry(entry("1", "Introducing Amazon Bedrock thing, now generally available", feed=BLOG), top, 30)
-        self.assertEqual(points, 30 + 12 + 4 + 10 + 6)
+        self.assertEqual(points, 30 + 12 + 4 + 14 + 6)
         self.assertEqual(
-            reasons, ["AWS News Blog +30", "new launch +12", "named launch +4", "generally available +10", "focus +6"]
+            reasons, ["AWS News Blog +30", "new launch +12", "named launch +4", "generally available +14", "focus +6"]
         )
         self.assertEqual(c.score_entry(entry("2", "Top announcements of AWS re:Invent 2026"), top, 0)[0], 15)
         self.assertEqual(c.score_entry(entry("3", "AWS Weekly Roundup: lots of things"), top, 0)[0], -20)
         self.assertEqual(c.score_entry(entry("4", "Lower prices for Amazon S3 Glacier"), top, 0)[0], 5)
-        self.assertEqual(c.score_entry(entry("5", "Plain update", summary="Works with agents now"), top, 0)[0], 2)
+        self.assertEqual(c.score_entry(entry("5", "Plain update", summary="Works with agents now"), top, 0)[0], 1)
         self.assertEqual(c.score_entry(entry("6", "Amazon CloudWatch adds tracing at no additional cost"), top, 0)[0], 5)
+        self.assertEqual(c.score_entry(entry("7", "AWS WAF introduces simplified pricing"), top, 0)[0], 12 + 5)
+        self.assertEqual(c.score_entry(entry("8", "Amazon Transcribe Turbo, now in public preview"), top, 0)[0], 6)
+
+    def test_focus_terms_with_capitals_match_exactly(self):
+        top = daily(focus=("Agent", "Trainium", "generative AI"))
+        points = {t: c.score_entry(entry("x", t), top, 0)[0] for t in (
+            "AWS DevOps Agent adds Access Profiles",
+            "Amazon Connect lets supervisors log agents out",
+            "AgentCore gets a new runtime",
+            "Trainium3 UltraServers arrive",
+            "Generative AI apps get faster",
+        )}
+        self.assertEqual(list(points.values()), [6, 0, 0, 6, 6])
 
     def test_named_launches_beat_tweaks(self):
         top = daily(focus=())
