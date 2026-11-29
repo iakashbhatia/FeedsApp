@@ -505,5 +505,11 @@
     "6cf8fe8d911333353797c4338948e6b30e04a41b"
    ]
   }
+ },
+ "daily_top": {
+  "last_day": "",
+  "pool": [],
+  "collected": {},
+  "pending": null
  }
 }
