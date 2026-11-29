@@ -2,17 +2,10 @@ name: Check feeds
 
 on:
   schedule:
-    # Times are UTC. During Pacific Standard Time these run at
-    # 7:17 am, 11:17 am, 3:17 pm and 7:17 pm (one hour later in summer).
-    - cron: "17 3,15,19,23 * * *"
-    # Extra runs every 20 minutes during re:Invent week (Nov 29 - Dec 5
-    # Pacific). Feeds only list their latest items, so these gather new items
-    # for the daily top list before busy keynote hours push them out, and send
-    # the list close to its time. They never send regular alerts. Move these
-    # dates along with "daily_top" in feeds.json, and keep the "7,27,47"
-    # minutes: that is how the step below tells these runs apart.
-    - cron: "7,27,47 * 29,30 11 *"
-    - cron: "7,27,47 * 1-6 12 *"
+    # About 9 am, 1 pm and 5 pm Pacific, all year (GitHub adjusts for daylight
+    # saving). GitHub can start a scheduled run late, or skip one.
+    - cron: "7 9,13,17 * * *"
+      timezone: "America/Los_Angeles"
   workflow_dispatch:
     inputs:
       send_test:
@@ -50,13 +43,11 @@ jobs:
           SEND_TEST: ${{ inputs.send_test }}
           DRY_RUN: ${{ inputs.dry_run }}
           PREVIEW_TOP: ${{ inputs.preview_top }}
-          EXTRA_RUN: ${{ github.event_name == 'schedule' && startsWith(github.event.schedule, '7,27,47 ') }}
         run: |
           args=()
           if [ "$SEND_TEST" = "true" ]; then args+=(--test); fi
           if [ "$PREVIEW_TOP" = "true" ]; then args+=(--preview-top 7); fi
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
-          if [ "$EXTRA_RUN" = "true" ]; then args+=(--extra); fi
           python3 check_feeds.py "${args[@]}"
 
       - name: Save seen-item state

@@ -938,15 +938,14 @@ class Result:
 class Run:
     """How this run treats new items."""
 
-    extra: bool = False  # an extra scheduled run: never sends regular alerts
     pause: bool = False  # regular alerts are held for the daily top list
     collector: Optional[TopCollector] = None  # set while the daily top list is gathering items
 
 
-def plan_run(daily: Optional[DailyTop], state: dict, now: datetime, extra: bool = False) -> Run:
+def plan_run(daily: Optional[DailyTop], state: dict, now: datetime) -> Run:
     if daily and daily.window_open(now):
-        return Run(extra=extra, pause=daily.pause_regular_alerts, collector=TopCollector(daily, state, now))
-    return Run(extra=extra)
+        return Run(pause=daily.pause_regular_alerts, collector=TopCollector(daily, state, now))
+    return Run()
 
 
 def _remember(seen: list[str], new_ids: list[str], current_ids: set[str]) -> list[str]:
@@ -1000,8 +999,6 @@ def check_feed(feed: Feed, state: dict, notifier, run: Optional[Run] = None) -> 
         elif run.pause:
             delivered = new_items
             outcome = f"{len(new_items)} new, held for the {label} top list"
-        elif run.extra:
-            outcome = f"{len(new_items)} new, left for the next regular check"
         elif len(new_items) > feed.max_individual:
             notifier.send(digest_payload(feed, new_items))
             delivered = new_items
@@ -1052,11 +1049,6 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--config", type=Path, default=here / "feeds.json", help="feed list (default: feeds.json)")
     parser.add_argument("--state", type=Path, default=here / "state" / "seen.json", help="seen-item state file")
     parser.add_argument("--dry-run", action="store_true", help="print notifications instead of sending; state is not saved")
-    parser.add_argument(
-        "--extra",
-        action="store_true",
-        help="extra scheduled run: gather items for the daily top list and send it when due, but no regular alerts",
-    )
     parser.add_argument("--test", action="store_true", help="send one test notification and stop")
     parser.add_argument(
         "--preview-top",
@@ -1100,10 +1092,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     results: list[Result] = []
     try:
         tidy_top_state(daily, state, now)
-        run = plan_run(daily, state, now, extra=args.extra)
-        if not (run.extra and run.collector is None):  # outside the list's dates an extra run has nothing to gather
-            for feed in feeds:
-                results.append(check_feed(feed, state, notifier, run))
+        run = plan_run(daily, state, now)
+        for feed in feeds:
+            results.append(check_feed(feed, state, notifier, run))
         if daily:
             result = run_daily_top(daily, state, notifier, now, {feed.url: feed.top_weight for feed in feeds})
             if result:

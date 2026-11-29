@@ -27,9 +27,8 @@ the server has the message, so the gap is on the phone: the ntfy app must be
 subscribed to exactly the topic saved as `NTFY_TOPIC` (on the default ntfy.sh
 server), and notifications for ntfy must be allowed in your phone's settings.
 
-From then on it checks on its own at about 7 am, 11 am, 3 pm and 7 pm Pacific
-(an hour later during daylight saving time). GitHub can start scheduled runs
-late, sometimes by hours, and sometimes skips one.
+From then on it checks on its own at about 9 am, 1 pm and 5 pm Pacific. GitHub
+can start scheduled runs late, sometimes by hours, and sometimes skips one.
 
 ## What to expect
 
@@ -46,7 +45,7 @@ late, sometimes by hours, and sometimes skips one.
 ## Daily top 10 for re:Invent week
 
 From **Sunday Nov 29 to Saturday Dec 5, 2026**, you get the day's 10 most
-important new announcements once a day, shortly after **6 pm Pacific**:
+important new announcements once a day, with the **5 pm check**:
 
 - They arrive as 10 separate notifications, `#1` to `#10`. Tapping one opens that
   announcement. `#1` is sent last so it sits on top, and only `#1` makes a sound.
@@ -93,20 +92,18 @@ Edit `daily_top` in `feeds.json`:
 | --- | --- |
 | `label` | Name shown on the list, such as `re:Invent` |
 | `start`, `end` | First and last day of the lists, like `2026-11-29` |
-| `send_at` | Time of day to send, 24-hour, like `18:00` (default) |
+| `send_at` | The list goes out with the first check at or after this time, 24-hour, like `17:00` (default `18:00`) |
 | `timezone` | Time zone for those dates and times, like `America/Los_Angeles` |
 | `count` | How many items each list has, 1 to 20 (default 10) |
 | `pause_regular_alerts` | Hold the usual one-by-one alerts during those days (default `true`) |
 | `focus` | Words or phrases that earn extra points. A term starting with a capital letter must match exactly, so `Agent` matches "AWS DevOps Agent" but not Amazon Connect's "agents"; a term starting lowercase matches any case |
 | `enabled` | Set to `false` to turn the list off without deleting it |
 
-The workflow also has two extra schedules for those dates (the `cron` lines
-starting with `7,27,47`), which run every 20 minutes. The AWS feeds only list
-their latest items (20 for the News Blog, 100 for What's New), so on busy
-keynote days frequent checks catch posts before they scroll out of the feed.
-They also let the list go out close to 6 pm even when GitHub skips or delays a
-scheduled run. They never send regular alerts. Next year, update both the dates
-in `feeds.json` and those two lines.
+The AWS feeds only list their latest items: 20 for the News Blog, 100 for What's
+New. On a very busy keynote day, some News Blog posts can scroll out before the
+next check; their What's New announcements usually still make it in.
+
+Next year, update the dates in `feeds.json`.
 
 ## Change what it watches
 
@@ -123,7 +120,8 @@ Edit `feeds.json`. Each feed takes:
 A feed you add starts with its own "Now watching" confirmation on the next run.
 
 To change the times, edit the `cron` line in `.github/workflows/check-feeds.yml`.
-Times there are in UTC.
+Its hours are Pacific time, set by the `timezone` line under it. Keep the daily
+top list's `send_at` at or before the last check of the day.
 
 ## Optional settings
 
@@ -139,7 +137,7 @@ it remembers between runs. During the daily top list's dates, that file also
 holds the items gathered for the next list.
 
 Each run takes well under a minute. Public repos run Actions for free; a private
-repo uses about 120 of your plan's included Actions minutes a month.
+repo uses about 90 of your plan's included Actions minutes a month.
 
 ## Try it locally
 

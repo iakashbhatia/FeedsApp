@@ -233,19 +233,20 @@ class GatheringTests(WebTestCase):
         c.check_feed(NEWS, state, notifier, c.plan_run(daily(), state, pt("2026-11-30T10:00")))
         self.assertEqual(len(state["daily_top"]["pool"]), 2)
 
-    def test_with_pause_off_extra_runs_gather_and_regular_runs_still_alert(self):
+    def test_with_pause_off_items_are_alerted_and_gathered(self):
         self.use_web({NEWS.url: rss([post("3"), post("2"), post("1")])})
         top, state, notifier = daily(pause_regular_alerts=False), state_with(NEWS, ["1"]), FakeNotifier()
-
-        result = c.check_feed(NEWS, state, notifier, c.plan_run(top, state, pt("2026-11-30T09:47"), extra=True))
-        self.assertEqual(result.outcome, "2 new, left for the next regular check")
-        self.assertEqual(notifier.sent, [])
-        self.assertEqual(state["feeds"][NEWS.url]["seen"], ["id-1"])
-
-        result = c.check_feed(NEWS, state, notifier, c.plan_run(top, state, pt("2026-11-30T11:17")))
+        result = c.check_feed(NEWS, state, notifier, c.plan_run(top, state, pt("2026-11-30T09:07")))
         self.assertEqual(result.outcome, "2 new, sent individually")
         self.assertEqual([p["title"] for p in notifier.sent], ["Post 2", "Post 3"])
-        self.assertEqual(len(state["daily_top"]["pool"]), 2, "gathered once, not again by the regular run")
+        self.assertEqual([e["id"] for e in state["daily_top"]["pool"]], ["id-2", "id-3"])
+
+        # A failed alert retries next run without being gathered twice.
+        self.use_web({NEWS.url: rss([post("4"), post("3"), post("2"), post("1")])})
+        c.check_feed(NEWS, state, FakeNotifier(fail_after=0), c.plan_run(top, state, pt("2026-11-30T13:07")))
+        c.check_feed(NEWS, state, notifier, c.plan_run(top, state, pt("2026-11-30T17:07")))
+        self.assertEqual(notifier.sent[-1]["title"], "Post 4")
+        self.assertEqual([e["id"] for e in state["daily_top"]["pool"]], ["id-2", "id-3", "id-4"])
 
     def test_outside_the_window_alerts_are_unchanged(self):
         self.use_web({NEWS.url: rss([post("9"), post("8"), post("7"), post("6"), post("5"), post("4"), post("1")])})
@@ -599,17 +600,17 @@ class EndToEndTests(unittest.TestCase):
         self.run_at("2026-11-28T21:17")
         self.assertEqual(server.published[-1]["title"], "AWS Thing n2")
 
-        # Sunday: new items are held and gathered, also by extra runs.
+        # Sunday: new items are held and gathered.
         server.feeds["/blog"] = rss([post("b2", "Introducing Amazon Bedrock Widgets"), post("b1")])
         server.feeds["/news"] = rss([post(f"n{k}", f"AWS Thing n{k}") for k in (5, 4, 3, 2, 1)])
-        code, output = self.run_at("2026-11-29T09:47", "--extra")
+        code, output = self.run_at("2026-11-29T09:07")
         self.assertEqual(code, 0)
         self.assertIn("News: 3 new, held for the re:Invent top list", output)
         self.assertEqual(len(server.published), 3, "no alerts while the list is gathering")
 
         # The first run after 6 pm sends the list: #3 first, #1 last.
         published_before = len(server.published)
-        code, output = self.run_at("2026-11-29T18:47", "--extra")
+        code, output = self.run_at("2026-11-29T18:07")
         self.assertEqual(code, 0)
         sent = server.published[published_before:]
         self.assertEqual([p["title"][:2] for p in sent], ["#3", "#2", "#1"])
@@ -625,20 +626,10 @@ class EndToEndTests(unittest.TestCase):
 
         # Monday's list only ranks Monday's items.
         server.feeds["/news"] = rss([post("n6", "AWS Thing n6")] + [post(f"n{k}") for k in (5, 4, 3, 2, 1)])
-        self.run_at("2026-11-30T11:17")
+        self.run_at("2026-11-30T13:07")
         published_before = len(server.published)
-        self.run_at("2026-11-30T18:47", "--extra")
+        self.run_at("2026-11-30T18:07")
         self.assertEqual([p["title"] for p in server.published[published_before:]], ["#1 AWS Thing n6"])
-
-    def test_extra_runs_outside_the_dates_do_nothing(self):
-        self.server.feeds = {"/blog": rss([post("b1")]), "/news": rss([post("n1")])}
-        self.state.parent.mkdir(parents=True)
-        self.state.write_text(json.dumps({"version": 1, "feeds": {}, "daily_top": {"last_day": "2026-12-05"}}), encoding="utf-8")
-        code, output = self.run_at("2026-12-06T09:47", "--extra")
-        self.assertEqual(code, 0)
-        self.assertEqual(self.server.requests, [])
-        self.assertEqual(self.server.published, [])
-        self.assertIn("nothing to do on this run", output)
 
     def test_dry_run_and_preview_change_nothing(self):
         self.server.feeds = {

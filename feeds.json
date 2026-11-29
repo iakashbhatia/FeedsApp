@@ -18,7 +18,7 @@
     "label": "re:Invent",
     "start": "2026-11-29",
     "end": "2026-12-05",
-    "send_at": "18:00",
+    "send_at": "17:00",
     "timezone": "America/Los_Angeles",
     "count": 10,
     "pause_regular_alerts": true,
