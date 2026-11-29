@@ -4,7 +4,9 @@
       "name": "AWS News Blog",
       "url": "https://aws.amazon.com/blogs/aws/feed/",
       "site": "https://aws.amazon.com/blogs/aws/",
-      "max_individual": 10
+      "max_individual": 10,
+      "max_pages": 5,
+      "top_weight": 30
     },
     {
       "name": "AWS What's New",
@@ -12,5 +14,31 @@
       "site": "https://aws.amazon.com/new/",
       "max_individual": 5
     }
-  ]
+  ],
+  "daily_top": {
+    "label": "re:Invent",
+    "start": "2026-11-29",
+    "end": "2026-12-05",
+    "send_at": "18:00",
+    "timezone": "America/Los_Angeles",
+    "count": 10,
+    "pause_regular_alerts": true,
+    "focus": [
+      "Amazon Bedrock",
+      "AgentCore",
+      "Nova",
+      "SageMaker",
+      "agent",
+      "agentic",
+      "generative AI",
+      "foundation model",
+      "small language model",
+      "model customization",
+      "fine-tuning",
+      "distillation",
+      "Trainium",
+      "Kiro",
+      "Amazon Q"
+    ]
+  }
 }
