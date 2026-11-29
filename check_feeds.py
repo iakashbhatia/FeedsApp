@@ -550,6 +550,20 @@ def welcome_payload(feed: Feed, items: list[Item]) -> dict:
     return _with_click(payload, latest.link or feed.site)
 
 
+def test_payload(daily: Optional[DailyTop], now: datetime) -> dict:
+    message = "If you can see this on your phone, notifications are working."
+    if daily and now < daily.send_time(daily.end):
+        first = daily.send_time(daily.start)
+        when = first.strftime("%I:%M %p").lstrip("0").replace(":00", "").lower()
+        message += (
+            f"\n{daily.title} top {daily.count}: once a day after {when} {first.tzname()}, "
+            f"{_day_label(daily.start.isoformat())} to {_day_label(daily.end.isoformat())}."
+        )
+        if daily.pause_regular_alerts:
+            message += " Regular alerts pause on those days."
+    return {"title": "FeedsApp test", "message": message, "tags": ["white_check_mark"]}
+
+
 def top_payload(config: DailyTop, entry: dict, pending: dict) -> dict:
     rank = entry["rank"]
     message = entry.get("feed_name", "")
@@ -1043,6 +1057,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         action="store_true",
         help="extra scheduled run: gather items for the daily top list and send it when due, but no regular alerts",
     )
+    parser.add_argument("--test", action="store_true", help="send one test notification and stop")
     parser.add_argument(
         "--preview-top",
         type=int,
@@ -1053,7 +1068,9 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     try:
         feeds, daily = load_config(args.config)
-        if args.preview_top is not None:
+        if args.test:
+            notifier = make_notifier(args.dry_run)
+        elif args.preview_top is not None:
             if daily is None:
                 raise ConfigError(f'{args.config} has no "daily_top" section to preview')
             if args.preview_top < 1:
@@ -1068,6 +1085,14 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 2
 
     now = clock()
+    if args.test:
+        try:
+            notifier.send(test_payload(daily, now))
+        except RequestFailed as exc:
+            report([Result("Test notification", "not sent", str(exc))])
+            return 1
+        report([Result("Test notification", "sent; check your phone")])
+        return 0
     if args.preview_top is not None:
         return preview_top(feeds, daily, args.preview_top, now)
 

@@ -659,6 +659,31 @@ class EndToEndTests(unittest.TestCase):
         self.assertFalse(self.state.exists())
         self.assertEqual(self.server.published, [])
 
+    def test_test_notification(self):
+        code, output = self.run_at("2026-11-29T07:00", "--test")
+        self.assertEqual(code, 0)
+        self.assertIn("Test notification: sent; check your phone", output)
+        self.assertEqual(len(self.server.published), 1)
+        sent = self.server.published[0]
+        self.assertEqual((sent["topic"], sent["title"], sent["tags"]), ("test-topic", "FeedsApp test", ["white_check_mark"]))
+        self.assertEqual(
+            sent["message"],
+            "If you can see this on your phone, notifications are working.\n"
+            "re:Invent top 3: once a day after 6 pm PST, Sun Nov 29 to Sat Dec 5. Regular alerts pause on those days.",
+        )
+        self.assertEqual(self.server.requests, [], "no feeds are read")
+        self.assertFalse(self.state.exists())
+
+        # After the dates it only says notifications work.
+        self.run_at("2026-12-10T07:00", "--test")
+        self.assertEqual(self.server.published[1]["message"], "If you can see this on your phone, notifications are working.")
+
+    def test_test_notification_that_cannot_be_sent_fails_the_run(self):
+        with mock.patch.dict(os.environ, {"NTFY_SERVER": "http://127.0.0.1:9"}):
+            code, output = self.run_at("2026-11-29T07:00", "--test")
+        self.assertEqual(code, 1)
+        self.assertIn("Test notification: not sent", output)
+
     def test_preview_needs_a_daily_top_section(self):
         self.config.write_text(json.dumps({"feeds": [{"url": self.server.url + "/blog"}]}), encoding="utf-8")
         self.assertEqual(self.run_at("2026-11-28T10:00", "--preview-top", "7")[0], 2)

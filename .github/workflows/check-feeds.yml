@@ -15,6 +15,10 @@ on:
     - cron: "7,27,47 * 1-6 12 *"
   workflow_dispatch:
     inputs:
+      send_test:
+        description: "Only send a test notification to your phone"
+        type: boolean
+        default: false
       dry_run:
         description: "Only print what would be sent (no notifications, state not saved)"
         type: boolean
@@ -43,18 +47,20 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
           NTFY_SERVER: ${{ vars.NTFY_SERVER }}
+          SEND_TEST: ${{ inputs.send_test }}
           DRY_RUN: ${{ inputs.dry_run }}
           PREVIEW_TOP: ${{ inputs.preview_top }}
           EXTRA_RUN: ${{ github.event_name == 'schedule' && startsWith(github.event.schedule, '7,27,47 ') }}
         run: |
           args=()
+          if [ "$SEND_TEST" = "true" ]; then args+=(--test); fi
           if [ "$PREVIEW_TOP" = "true" ]; then args+=(--preview-top 7); fi
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           if [ "$EXTRA_RUN" = "true" ]; then args+=(--extra); fi
           python3 check_feeds.py "${args[@]}"
 
       - name: Save seen-item state
-        if: ${{ always() && !inputs.dry_run && !inputs.preview_top }}
+        if: ${{ always() && !inputs.dry_run && !inputs.preview_top && !inputs.send_test }}
         run: |
           [ -f state/seen.json ] || exit 0
           git add state/seen.json

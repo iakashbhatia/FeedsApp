@@ -21,6 +21,12 @@ Out of the box it watches:
 4. **Run it once.** Actions tab > Check feeds > Run workflow. Within a minute you
    should get one "Now watching ..." notification per feed.
 
+**Not getting anything?** Actions tab > Check feeds > Run workflow > tick **Only
+send a test notification**. If that run is green but your phone shows nothing,
+the server has the message, so the gap is on the phone: the ntfy app must be
+subscribed to exactly the topic saved as `NTFY_TOPIC` (on the default ntfy.sh
+server), and notifications for ntfy must be allowed in your phone's settings.
+
 From then on it checks on its own at about 7 am, 11 am, 3 pm and 7 pm Pacific
 (an hour later during daylight saving time). GitHub can start scheduled runs
 late, sometimes by hours, and sometimes skips one.
@@ -139,6 +145,7 @@ repo uses about 120 of your plan's included Actions minutes a month.
 
 ```sh
 python3 check_feeds.py --dry-run          # print what would be sent, change nothing
+python3 check_feeds.py --test             # send one test notification
 python3 check_feeds.py --preview-top 7    # the top list the last 7 days would make
 python3 -m unittest discover -s tests -v  # run the tests
 ```
