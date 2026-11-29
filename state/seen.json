@@ -502,14 +502,454 @@
     "5e572f9a5e41dd283a793052533ac15a33ae08dd",
     "3ddf3191777c0543ebaa706c71a5da44bfb6a5c1",
     "ad888ce29bb4e1de4cc3b13aa35875711a943d3f",
-    "6cf8fe8d911333353797c4338948e6b30e04a41b"
+    "6cf8fe8d911333353797c4338948e6b30e04a41b",
+    "f82b6a73d7963aa2dcc57fa4665f9f895fa9fe01",
+    "647d7df44ca53ba5d73f1722f943f64eddd3ea06",
+    "6ce591c256ebb4b99b439eccf229dd7984a29d2e",
+    "441c541bddbd866147bb0258b459863ef860a297",
+    "d875955581ccf5ead6f2c06c60f79133bed0464a",
+    "6d8a9fea5a424168239314953b46a2326ea6b9b5",
+    "095e966a6366b3eeba0660c885d142686ae431bd",
+    "50bc2247c97e37a4a3216ce25474445c626d0f6f",
+    "fb45cf476813771bd99aaf14c4e849950ad2f6c3",
+    "46e1717fe00cb76c5a4657f3913a931c7906c756",
+    "d400cb9ef884dc9c9a1c0b7e073ba29bb37f0099",
+    "bdf9286e5f7652b766de2d58249749de5ac68cf9",
+    "66fa79ab3a2eda85b36fa81fc5f6f6c780888472",
+    "6db8d0d2153e47ff46dd07a5466a44fd26c616c6",
+    "5fa7304803fbf69be058d810900aefb981fb3f41",
+    "68a5a98c05a0581b7303ab3ffdefceefcc024161",
+    "ff32c5d8d9cbdeb2ca440285d3e45a00004a015d",
+    "dc2f3a1183e122265696062d9530a4613e8e4a82",
+    "c1da27aa50cbff208e088dc9a6ceb808d32b3e95",
+    "57d19caf5f01c5d55c8d4e916f5a8e10bb63b160",
+    "a029d5c0d5218e3c90e5596d33816629f88f36c0",
+    "f1163dd2ad9ca8c322bcc1246a41576907febcfb",
+    "0d111d63f43a91e29959b59563c566933686b97c"
    ]
   }
  },
  "daily_top": {
   "last_day": "",
-  "pool": [],
-  "collected": {},
+  "pool": [
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "f82b6a73d7963aa2dcc57fa4665f9f895fa9fe01",
+    "title": "AWS introduces Forward Deployed Engineering Competency for Services Partners",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/fde-competency-services-partners/",
+    "summary": "AWS announces the new AWS Forward Deployed Engineering (FDE) Competency, which recognizes Services Partners that deliver production agentic AI systems through AWS-credentialed Forward Deployed Engineers. The competency builds on the Partner-led FDE motion introduced earlier this year, alongside a $1B investment in Forward Deployed Engineering . It holds Partners to the same production standard…",
+    "links": [
+     "https://aws.amazon.com/blogs/apn/introducing-forward-deployed-engineering-for-partners-winning-the-future-of-enterprise-ai/",
+     "https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers",
+     "https://aws.amazon.com/partners/programs/specializations/forward-deployed-engineering/",
+     "https://aws.amazon.com/blogs/apn/aws-forward-deployed-engineering-competency/"
+    ],
+    "published": "2026-11-29T07:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "647d7df44ca53ba5d73f1722f943f64eddd3ea06",
+    "title": "AWS announces Payments Manager",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-payments-manager/",
+    "summary": "​AWS Payments Manager is a Microsoft Teams app that helps finance leaders pay AWS more efficiently, with less manual work, stronger financial governance, and a lower risk of account restrictions that can slow engineering work and customer commitments. Previously, enterprise customers had to manually reconcile their procurement portal records (such as SAP Ariba or Coupa) against AWS's accounts…",
+    "links": [
+     "https://aws.amazon.com/payments-manager"
+    ],
+    "published": "2026-11-29T08:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "6ce591c256ebb4b99b439eccf229dd7984a29d2e",
+    "title": "Observations in Amazon CloudWatch for proactive incident detection (Preview)",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/",
+    "summary": "Amazon CloudWatch announces observations, a proactive intelligence capability that continuously analyzes your telemetry to detect issues in your services and AI agents. Alarms catch only the conditions you anticipate, so they can miss creeping latency, errors in unmonitored areas, and environment changes. CloudWatch learns what normal looks like for each service and agent, picks the signals to…",
+    "links": [
+     "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-supported-regions.html",
+     "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-observations.html"
+    ],
+    "published": "2026-11-29T08:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "441c541bddbd866147bb0258b459863ef860a297",
+    "title": "AWS Transform for mainframe introduces a modernization build agent (preview)",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-mainframe-build-agent/",
+    "summary": "AWS Transform for mainframe now includes, in preview, a modernization build agent that builds the modernized application from approved requirements. Previously, teams built service by service with their coding agents and coordinated each hand-off by hand, where a business rule could be dropped. With this launch, teams modernizing mainframe applications can build anything from a single business…",
+    "links": [
+     "https://docs.aws.amazon.com/transform/latest/userguide/regions.html",
+     "https://aws.amazon.com/transform/mainframe/",
+     "https://docs.aws.amazon.com/transform/"
+    ],
+    "published": "2026-11-29T08:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "d875955581ccf5ead6f2c06c60f79133bed0464a",
+    "title": "AWS Systems Manager Cloud Extensions is now generally available",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/systems-manager-cloud-extensions-ga/",
+    "summary": "AWS Systems Manager Cloud Extensions is now generally available, a capability of AWS Systems Manager that runs AWS-authored logic directly in your compute environments. Cloud Extensions are lightweight components that run alongside your applications on AWS Lambda functions and any OCI-compliant container workload. Your application sends its calls for an AWS service to a local extension, which a…",
+    "links": [
+     "https://aws.amazon.com/systems-manager/cloudextensions/",
+     "https://docs.aws.amazon.com/systems-manager/latest/userguide/cloud-extensions.htm"
+    ],
+    "published": "2026-11-29T08:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "6d8a9fea5a424168239314953b46a2326ea6b9b5",
+    "title": "AWS Backup now protects on-premises and self-managed workloads",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-backup-on-premises-self-managed-workloads/",
+    "summary": "AWS Backup now extends centralized data protection to on-premises resources and self-managed workloads on AWS, using Cohesity data protection technology. You can unify protection of your AWS and on-premises workloads under one backup strategy, with the same backup policies, vaults, and security controls you already use in AWS. AWS Backup now protects physical servers, NAS file shares, and VMwar…",
+    "links": [
+     "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html",
+     "https://aws.amazon.com/blogs/storage/protect-on-premises-and-self-managed-workloads-with-aws-backup/",
+     "https://aws.amazon.com/backup/features/on-premises-and-self-managed-workloads",
+     "https://aws.amazon.com/backup/pricing"
+    ],
+    "published": "2026-11-29T08:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "095e966a6366b3eeba0660c885d142686ae431bd",
+    "title": "AWS announces the public preview of AWS IAM Credential Broker",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam-credential-broker-preview/",
+    "summary": "Today, AWS announces the public preview of AWS IAM Credential Broker. Your applications and agents can now reach systems such as Snowflake, Databricks, Salesforce, and services in Azure and GCP without your teams rebuilding OAuth and credential handling in every app. Credential Broker gets credentials through the identity provider you already use, such as Okta, Microsoft Entra ID, or Auth0. It…",
+    "links": [
+     "https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.html",
+     "https://us-east-1.console.aws.amazon.com/credentialbroker/home?region=us-east-1"
+    ],
+    "published": "2026-11-29T08:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "50bc2247c97e37a4a3216ce25474445c626d0f6f",
+    "title": "Amazon WorkSpaces now lets people and AI agents collaborate side by side, securely, from first login (Preview)",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-workspaces-agentic-preview/",
+    "summary": "Today, AWS announces the preview of agentic capabilities in Amazon WorkSpaces, where people and AI agents can work together in the same secure and governed cloud work environment. Each user's WorkSpace now includes an AI agent that works alongside them, configured for their role and governed by organizational policies. There are no separate AI tools to install, configure, or secure, so users st…",
+    "links": [
+     "https://us-east-1.console.aws.amazon.com/workspaces/v2/home",
+     "https://docs.aws.amazon.com/workspaces/latest/adminguide/agentic-workspaces.html"
+    ],
+    "published": "2026-11-29T10:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "fb45cf476813771bd99aaf14c4e849950ad2f6c3",
+    "title": "AWS announces gated preview of Amazon EC2 at the edge",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/announces-amazon-ec2-at-the-edge-preview/",
+    "summary": "Today, AWS announces gated preview of Amazon Elastic Compute Cloud (Amazon EC2) at the edge, which lets you run your own virtual edge network and M8iden-edge instances at locations at the edge of the AWS network, delivering routing control and packet performance for network-intensive workloads. Previously, customers running edge applications for content delivery, real-time communication, networ…",
+    "links": [
+     "https://aws.amazon.com/ec2/edge/",
+     "https://pages.awscloud.com/ec2-at-the-edge-preview.html"
+    ],
+    "published": "2026-11-29T16:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "46e1717fe00cb76c5a4657f3913a931c7906c756",
+    "title": "Amazon Virtual Private Cloud (Amazon VPC) SSE connect helps secure network access",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-vpc-sse-connect-ga/",
+    "summary": "Today, AWS announces VPC SSE connect, a new capability that simplifies secure access to applications on your AWS network, starting with networks built on AWS Transit Gateway and AWS Cloud WAN. In a few clicks, SSE connect provides built-in network access and security using services from your preferred Security Service Edge (SSE) provider. Transit Gateway and Cloud WAN already help you create a…",
+    "links": [
+     "http://aws.amazon.com/vpc/features/sse-connect/",
+     "https://docs.aws.amazon.com/network-manager/latest/sse-connect/what-is-sse-connect.html",
+     "https://aws.amazon.com/vpc/pricing/"
+    ],
+    "published": "2026-11-29T16:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "d400cb9ef884dc9c9a1c0b7e073ba29bb37f0099",
+    "title": "Amazon EMR introduces system tables for observability, auditing, and usage analytics",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-emr-system-tables/",
+    "summary": "Amazon EMR now offers system tables, which automatically capture usage data for your Apache Spark jobs and interactive sessions and make it available for observability, usage analysis, and audit use cases. When you enable system tables, usage data from Amazon EMR on EC2, Amazon EMR on EKS, and Amazon EMR Serverless is available within minutes and stored as service-managed, read-only Iceberg tab…",
+    "links": [
+     "https://aws.amazon.com/emr/",
+     "https://aws.amazon.com/s3/features/tables/",
+     "https://aws.amazon.com/what-is/apache-iceberg/",
+     "https://aws.amazon.com/athena/",
+     "https://aws.amazon.com/redshift/",
+     "https://duckdb.org/",
+     "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-system-tables.html"
+    ],
+    "published": "2026-11-29T16:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "bdf9286e5f7652b766de2d58249749de5ac68cf9",
+    "title": "Amazon S3 now supports reading parts of multipart uploads in progress",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/",
+    "summary": "Amazon S3 now makes each part of a multipart upload readable as soon as it arrives, before the object upload completes. Your applications can begin downstream processing as each part lands, and run uploads and processing in parallel. This helps you accelerate processing pipelines such as media ingest, transcoding, analytics, and AI transcription. With the new GetPart API, you can read a full pa…",
+    "links": [
+     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.html#download-object-and-mpu-parts"
+    ],
+    "published": "2026-11-29T17:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "66fa79ab3a2eda85b36fa81fc5f6f6c780888472",
+    "title": "Amazon S3 Metadata removes the monthly fee for live inventory tables",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/",
+    "summary": "Amazon S3 Metadata now offers the same live inventory table pricing for buckets of every size. Before this launch, buckets with more than 1 billion objects paid a monthly fee to keep their live inventory tables up to date, and that fee is now removed. A live inventory table is a continuously updated, queryable list of every object in a bucket and its metadata, stored as an Apache Iceberg table.…",
+    "links": [
+     "https://aws.amazon.com/s3/features/metadata/",
+     "https://aws.amazon.com/s3/pricing/",
+     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-overview.html"
+    ],
+    "published": "2026-11-29T17:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "6db8d0d2153e47ff46dd07a5466a44fd26c616c6",
+    "title": "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables at up to 80% lower cost",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion/",
+    "summary": "Amazon S3 Tables now support direct streaming ingestion, so you can write rows directly to Apache Iceberg tables with a single API call. With the new PutRows API, your applications, devices, and services can stream rows directly into Iceberg tables without running ingestion infrastructure. For workloads that require near real-time data freshness, PutRows can lower costs by up to 80% compared to…",
+    "links": [
+     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-setting-up.html#s3-tables-putrows-considerations",
+     "https://aws.amazon.com/s3/pricing/",
+     "https://aws.amazon.com/s3/tables",
+     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows.html"
+    ],
+    "published": "2026-11-29T17:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "5fa7304803fbf69be058d810900aefb981fb3f41",
+    "title": "Amazon S3 Storage Lens now supports metrics for S3 Tables",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-storage-lens-supports-s3-tables-metrics/",
+    "summary": "Amazon S3 Storage Lens now delivers metrics for S3 Tables, so you can optimize the performance and costs of your fully managed Apache Iceberg tables without building custom analytics tools. You can view metrics at any level, from individual tables up to your entire organization. Previously, to get the visibility into your table workloads, you had to build your own infrastructure and manage pipe…",
+    "links": [
+     "https://aws.amazon.com/s3/storage-lens/",
+     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html"
+    ],
+    "published": "2026-11-29T17:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "68a5a98c05a0581b7303ab3ffdefceefcc024161",
+    "title": "Amazon S3 now supports setting S3 Intelligent-Tiering as the default storage class",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-intelligent-tiering-default-storage-class/",
+    "summary": "Amazon S3 general purpose buckets can now be configured with S3 Intelligent-Tiering as the default storage class, so objects uploaded without a specified storage class are automatically stored in S3 Intelligent-Tiering instead of S3 Standard. S3 Intelligent-Tiering automatically moves objects between access tiers as access patterns change, delivering storage cost savings with no retrieval fees…",
+    "links": [
+     "https://aws.amazon.com/s3/storage-classes/intelligent-tiering/",
+     "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+    ],
+    "published": "2026-11-29T17:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "ff32c5d8d9cbdeb2ca440285d3e45a00004a015d",
+    "title": "AWS simplifies trusted identity propagation (TIP) and extends it to IAM federation across analytics and storage",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-simplifies-tip-iam-analytics-and-storage/",
+    "summary": "Amazon SageMaker, AWS Lake Formation, AWS Glue, Amazon EMR, Amazon Redshift, Amazon Managed Workflows for Apache Airflow Serverless (MWAA Serverless), and Amazon S3 Access Grants now support trusted identity propagation for IAM federation , in addition to AWS IAM Identity Center. AWS is also simplifying how you set up trusted identity propagation with IAM Identity Center . If your workforce sig…",
+    "links": [
+     "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html",
+     "https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html",
+     "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/trusted-identity-propagation.html",
+     "https://docs.aws.amazon.com/lake-formation/latest/dg/identity-center-integration.html",
+     "https://docs.aws.amazon.com/glue/latest/dg/security-trusted-identity-propagation.html",
+     "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-tip-simplified.html",
+     "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-tip-simplified.html",
+     "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless-tip-simplified.html",
+     "https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-identity-management.html",
+     "https://docs.aws.amazon.com/mwaa/latest/mwaa-serverless-userguide/security-iam-trusted-identity-propagation.html"
+    ],
+    "published": "2026-11-29T18:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "dc2f3a1183e122265696062d9530a4613e8e4a82",
+    "title": "AWS Glue Data Catalog now supports automatic metadata ingestion, annotation, and semantic search for your datasets",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/",
+    "summary": "Today, AWS announces that AWS Glue Data Catalog (GDC) can now ingest metadata for the datasets in your AWS Account, and then annotate and search for those datasets based on business context that you define. This gives agents the context that they need to efficiently find the right data to answer questions, and to produce high-quality analysis. GDC ingests metadata for unstructured and tabular d…",
+    "links": [
+     "https://docs.aws.amazon.com/glue/latest/dg/aws-service-assets.html",
+     "https://docs.aws.amazon.com/glue/latest/dg/catalog-business-context-getting-started.html"
+    ],
+    "published": "2026-11-29T18:29:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "c1da27aa50cbff208e088dc9a6ceb808d32b3e95",
+    "title": "AWS simplifies trusted identity propagation (TIP) and extends it to IAM federation across analytics and storage",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-simplifies-tip-iam-for-analytics-and-storage",
+    "summary": "Amazon SageMaker, AWS Lake Formation, AWS Glue, Amazon EMR, Amazon Redshift, Amazon Managed Workflows for Apache Airflow Serverless (MWAA Serverless), and Amazon S3 Access Grants now support trusted identity propagation (TIP) for IAM federation, in addition to AWS IAM Identity Center. AWS is also simplifying how you set up trusted identity propagation with IAM Identity Center. Until now, access…",
+    "links": [
+     "https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html"
+    ],
+    "published": "2026-11-29T18:48:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "57d19caf5f01c5d55c8d4e916f5a8e10bb63b160",
+    "title": "AWS Glue Data Catalog adds Snowflake and Databricks integrations for search and query",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/",
+    "summary": "AWS Glue Data Catalog (GDC) now integrates with Snowflake Horizon Catalog and Databricks Unity Catalog, making the datasets in these catalogs queryable using AWS analytics engines and bringing in any metadata that describes them. You can then annotate these datasets in GDC with additional business context that you define and search them by their meaning, giving your teams and AI agents one unde…",
+    "links": [
+     "https://docs.aws.amazon.com/glue/latest/dg/catalog-lineage-what-is.html",
+     "https://aws.amazon.com/glue/pricing/"
+    ],
+    "published": "2026-11-29T18:51:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "a029d5c0d5218e3c90e5596d33816629f88f36c0",
+    "title": "AWS Glue now offers AWS Graviton-based workers, delivering up to 34% lower costs",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-graviton-processors-lower-costs/",
+    "summary": "AWS Glue now offers worker types powered by AWS Graviton processors. Compared to x86-based workers, Graviton workers deliver up to 30% faster performance for Apache Spark data integration jobs with a 10% lower price, so you save on every run. These savings come on top of the lower pricing introduced with AWS Glue 6.0. Graviton is available for both general-purpose and memory-optimized workers i…",
+    "links": [
+     "https://docs.aws.amazon.com/glue/latest/dg/worker-types.html",
+     "https://aws.amazon.com/glue/pricing/"
+    ],
+    "published": "2026-11-29T21:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "f1163dd2ad9ca8c322bcc1246a41576907febcfb",
+    "title": "AWS Glue 6.1 delivers up to 40% lower costs with built-in lineage, system tables, and improved Iceberg materialized views",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg/",
+    "summary": "AWS Glue 6.1 is now generally available. It runs your Spark pipelines faster and at lower cost, and adds built-in data lineage, usage tracking with system tables, and improves coverage of incremental refresh for Apache Iceberg materialized views. By default, jobs now run on Graviton-based workers with optimized auto-scaling. Compared with Glue 6.0 on its default x86 workers of the same size, ex…",
+    "links": [
+     "https://docs.aws.amazon.com/glue/latest/dg/upgrade-analysis.html",
+     "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-61.html",
+     "https://aws.amazon.com/glue/pricing/"
+    ],
+    "published": "2026-11-29T21:00:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   },
+   {
+    "feed": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "feed_name": "AWS What's New",
+    "site": "https://aws.amazon.com/new/",
+    "weight": 0,
+    "id": "0d111d63f43a91e29959b59563c566933686b97c",
+    "title": "AWS Certificate Manager announces Essentials and Pro plans",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-certificate-manager-essentials-pro-plans/",
+    "summary": "Today, AWS Certificate Manager (ACM) announces the general availability of ACM plans, Essentials and Pro. ACM plans give central security and platform teams in multi-account AWS environments one view of the certificates across the accounts and Regions in their AWS organization, and let them act on those certificates from one place. Previously, finding or acting on a certificate meant signing in…",
+    "links": [
+     "https://aws.amazon.com/certificate-manager/",
+     "https://github.com/aws/aws-workload-credentials-provider/releases",
+     "https://aws.amazon.com/certificate-manager/pricing/",
+     "https://docs.aws.amazon.com/acm/latest/userguide/acm-plans.html"
+    ],
+    "published": "2026-11-29T22:30:00+00:00",
+    "gathered": "2026-11-29T23:05:40+00:00"
+   }
+  ],
+  "collected": {
+   "https://aws.amazon.com/about-aws/whats-new/recent/feed/": [
+    "f82b6a73d7963aa2dcc57fa4665f9f895fa9fe01",
+    "647d7df44ca53ba5d73f1722f943f64eddd3ea06",
+    "6ce591c256ebb4b99b439eccf229dd7984a29d2e",
+    "441c541bddbd866147bb0258b459863ef860a297",
+    "d875955581ccf5ead6f2c06c60f79133bed0464a",
+    "6d8a9fea5a424168239314953b46a2326ea6b9b5",
+    "095e966a6366b3eeba0660c885d142686ae431bd",
+    "50bc2247c97e37a4a3216ce25474445c626d0f6f",
+    "fb45cf476813771bd99aaf14c4e849950ad2f6c3",
+    "46e1717fe00cb76c5a4657f3913a931c7906c756",
+    "d400cb9ef884dc9c9a1c0b7e073ba29bb37f0099",
+    "bdf9286e5f7652b766de2d58249749de5ac68cf9",
+    "66fa79ab3a2eda85b36fa81fc5f6f6c780888472",
+    "6db8d0d2153e47ff46dd07a5466a44fd26c616c6",
+    "5fa7304803fbf69be058d810900aefb981fb3f41",
+    "68a5a98c05a0581b7303ab3ffdefceefcc024161",
+    "ff32c5d8d9cbdeb2ca440285d3e45a00004a015d",
+    "dc2f3a1183e122265696062d9530a4613e8e4a82",
+    "c1da27aa50cbff208e088dc9a6ceb808d32b3e95",
+    "57d19caf5f01c5d55c8d4e916f5a8e10bb63b160",
+    "a029d5c0d5218e3c90e5596d33816629f88f36c0",
+    "f1163dd2ad9ca8c322bcc1246a41576907febcfb",
+    "0d111d63f43a91e29959b59563c566933686b97c"
+   ]
+  },
   "pending": null
  }
 }
