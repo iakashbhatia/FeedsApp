@@ -28,7 +28,8 @@
     "c84e831e813aae9c114a1c7179100aac35ea0ad7",
     "8792b36d1af1b35d715874ec8395260652442a9e",
     "30ec3c38ceea489c2a4f7184696062c55b87e28d",
-    "c2ba2dc45c5f6d0f3d50ffb444e6dae226deff4f"
+    "c2ba2dc45c5f6d0f3d50ffb444e6dae226deff4f",
+    "c5d073b17a7b1633bbb00f7fcc63b00114dcd21c"
    ]
   },
   "https://aws.amazon.com/about-aws/whats-new/recent/feed/": {
@@ -557,12 +558,19 @@
     "3f72feed1c7e79a141773a0ca8b8b680bd516498",
     "06a0c96c5ea2fa496bb0a14dfaf05f12acef779e",
     "fb43089c537d5295da01b827a3c9e690f4fe2dbe",
-    "ecabf4b5744a5c1f90a0b89456522780ad24c0de"
+    "ecabf4b5744a5c1f90a0b89456522780ad24c0de",
+    "23da3a9cb1e0e158296a5862a3583af343a965a2",
+    "4f0a56198e3bd3c3e868ea629dc9dd6f480c6b19",
+    "330cf5d9b49145ee3c2da5d02b1dc116b1273015",
+    "d471e2568489f4a212bba131b10c577dd40fed1a",
+    "b4b62f69de1db70e56aa6d73139ff7b1a812b840",
+    "19962168bf7d399998b1d64f99ff87371a6847c5",
+    "25399461a546310607d7cce4fb1174dabc7bbbf7"
    ]
   }
  },
  "daily_top": {
-  "last_day": "2026-11-29",
+  "last_day": "2026-11-30",
   "pool": [],
   "collected": {
    "https://aws.amazon.com/about-aws/whats-new/recent/feed/": [
@@ -620,7 +628,17 @@
     "3f72feed1c7e79a141773a0ca8b8b680bd516498",
     "06a0c96c5ea2fa496bb0a14dfaf05f12acef779e",
     "fb43089c537d5295da01b827a3c9e690f4fe2dbe",
-    "ecabf4b5744a5c1f90a0b89456522780ad24c0de"
+    "ecabf4b5744a5c1f90a0b89456522780ad24c0de",
+    "23da3a9cb1e0e158296a5862a3583af343a965a2",
+    "4f0a56198e3bd3c3e868ea629dc9dd6f480c6b19",
+    "330cf5d9b49145ee3c2da5d02b1dc116b1273015",
+    "d471e2568489f4a212bba131b10c577dd40fed1a",
+    "b4b62f69de1db70e56aa6d73139ff7b1a812b840",
+    "19962168bf7d399998b1d64f99ff87371a6847c5",
+    "25399461a546310607d7cce4fb1174dabc7bbbf7"
+   ],
+   "https://aws.amazon.com/blogs/aws/feed/": [
+    "c5d073b17a7b1633bbb00f7fcc63b00114dcd21c"
    ]
   },
   "pending": null
