@@ -27,8 +27,9 @@ the server has the message, so the gap is on the phone: the ntfy app must be
 subscribed to exactly the topic saved as `NTFY_TOPIC` (on the default ntfy.sh
 server), and notifications for ntfy must be allowed in your phone's settings.
 
-From then on it checks on its own at about 9 am, 1 pm and 5 pm Pacific. GitHub
-can start scheduled runs late, sometimes by hours, and sometimes skips one.
+From then on it checks on its own twice a day, at about 9 am and 5 pm Pacific
+(an hour later during daylight saving time). GitHub can start scheduled runs
+late, sometimes by hours, and sometimes skips one.
 
 ## What to expect
 
@@ -44,8 +45,10 @@ can start scheduled runs late, sometimes by hours, and sometimes skips one.
 
 ## Daily top 10 for re:Invent week
 
-From **Sunday Nov 29 to Saturday Dec 5, 2026**, you get the day's 10 most
-important new announcements once a day, with the **5 pm check**:
+**Turned off** (`"enabled": false` in `feeds.json`). For re:Invent 2026 it ran
+from Nov 29 to Dec 4. To use it again, set `"enabled": true` and update `start`
+and `end`. While it is on, you get the day's 10 most important new announcements
+once a day, with the 5 pm check:
 
 - They arrive as 10 separate notifications, `#1` to `#10`. Tapping one opens that
   announcement. `#1` is sent last so it sits on top, and only `#1` makes a sound.
@@ -120,8 +123,8 @@ Edit `feeds.json`. Each feed takes:
 A feed you add starts with its own "Now watching" confirmation on the next run.
 
 To change the times, edit the `cron` line in `.github/workflows/check-feeds.yml`.
-Its hours are Pacific time, set by the `timezone` line under it. Keep the daily
-top list's `send_at` at or before the last check of the day.
+Times there are in UTC. Keep the daily top list's `send_at` at or before the
+last check of the day.
 
 ## Optional settings
 
@@ -137,7 +140,7 @@ it remembers between runs. During the daily top list's dates, that file also
 holds the items gathered for the next list.
 
 Each run takes well under a minute. Public repos run Actions for free; a private
-repo uses about 90 of your plan's included Actions minutes a month.
+repo uses about 60 of your plan's included Actions minutes a month.
 
 ## Try it locally
 

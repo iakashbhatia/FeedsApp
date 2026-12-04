@@ -2,10 +2,10 @@ name: Check feeds
 
 on:
   schedule:
-    # About 9 am, 1 pm and 5 pm Pacific, all year (GitHub adjusts for daylight
-    # saving). GitHub can start a scheduled run late, or skip one.
-    - cron: "7 9,13,17 * * *"
-      timezone: "America/Los_Angeles"
+    # Times are UTC: 9:07 am and 5:07 pm Pacific Standard Time (an hour later
+    # during daylight saving time). GitHub can start a scheduled run late, or
+    # skip one.
+    - cron: "7 1,17 * * *"
   workflow_dispatch:
     inputs:
       send_test:

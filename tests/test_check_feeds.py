@@ -183,10 +183,14 @@ class ConfigTests(unittest.TestCase):
                     c.load_config(self.write({"feeds": [dict({"url": "https://a.example/feed"}, **change)]}))
 
     def test_the_real_feeds_json_loads(self):
-        feeds, top = c.load_config(Path(c.__file__).with_name("feeds.json"))
+        path = Path(c.__file__).with_name("feeds.json")
+        feeds, top = c.load_config(path)
         self.assertEqual(len(feeds), 2)
-        self.assertEqual(top.title, "re:Invent")
-        self.assertEqual(top.zone.key, "America/Los_Angeles")
+        self.assertIsNone(top, "the re:Invent list is turned off")
+        saved = json.loads(path.read_text(encoding="utf-8"))["daily_top"]
+        self.assertFalse(saved["enabled"])
+        on = dict(saved, enabled=True)
+        self.assertEqual(c._parse_daily_top(on, path).title, "re:Invent", "and can be turned back on")
 
 
 # --------------------------------------------------------------------------
